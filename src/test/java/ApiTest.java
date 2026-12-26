@@ -87,6 +87,8 @@ class ApiTest {
         call("/vendors", "{}", token, 200);
         var receipt = JsonParser.parseString(call("/orders", order, token, 200)).getAsJsonObject();
         assertEquals(215, receipt.get("pay_price").getAsInt());
+        // A dish without keywords must still appear in the buyer history.
+        assertEquals(1, JsonParser.parseString(call("/orders/history", null, token, 200)).getAsJsonArray().size());
         call("/orders/1", null, token, 200);
         call("/orders/999", null, token, 404);
         call("/wallet/top-up", "{\"amount\":300}", token, 200);

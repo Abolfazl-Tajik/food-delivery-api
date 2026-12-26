@@ -399,8 +399,7 @@ public class BuyerHandler implements HttpHandler {
         hql.append("SELECT DISTINCT o")
                 .append(" FROM Order o")
                 .append(" JOIN o.items oi")
-                .append(" JOIN FoodItem fi ON fi.id = oi.itemId")
-                .append(" JOIN fi.keywords kw");
+                .append(" JOIN FoodItem fi ON fi.id = oi.itemId");
         hql.append(" WHERE o.user.user_id = :userId");
 
         if (searchParam != null && !searchParam.isBlank()) {
